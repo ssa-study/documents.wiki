@@ -84,8 +84,8 @@ C++コーディングライドライン, リーダブルコード など
 |列挙型のメンバー|Pascal形式|enum ColorTypes { Red, Blue...|
 |定数|Pascal形式|const string ConstantMessage|
 |静的変数|Pascal形式|static int GlobalCount|
-|公開メンバー変数|Pascal形式|public int Count|
-|非公開メンバー変数|camel形式|private int count|
+|公開メンバー変数|Pascal形式|public int Count; ... { this.Count = 0; ...|
+|非公開メンバー変数|camel形式|private int count; ... { this.count = 0; ...|
 |公開関数|Pascal形式|public void Foo()|
 |非公開関数|camel形式|private void foo()|
 |プロパティ|Pascal形式|int Count { get; }|

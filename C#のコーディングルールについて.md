@@ -22,7 +22,7 @@ C#は、CやC++と違い、Microsoftから公式なコーディングガイド�
 ハンガリアン記法を使ってはいけない理由は、古くから多くの書籍で指摘されているのでそちらを参考にしてください。
 C++コーディングライドライン, リーダブルコード など
 
-ダメなハンガリアン記法の例
+### よく見かけるハンガリアン記法の例
 
 |記法|使われるところ|コメント|
 ----|----|----
@@ -30,6 +30,33 @@ C++コーディングライドライン, リーダブルコード など
 |IClassName|インターフェイスクラス名|Javaなど慣習的にインターフェイスのIを付けるが、ClassNameInterfaceと省略せず表記すべき|
 |EEnumName|enum名|enum名は変数名として使えないのでEを付ける事があるようですが、EnumNameTypesのように列挙型だとわかる名前にすべき|
 |kConstant|定数名|ConstantなのになぜかK? 定数とわかる名前を付けるべき|
+
+
+### よく見かける省略形
+* msg, mes  -> message
+* idx -> index
+* str -> string
+
+など、できるだけ省略せずにフルスペルで書きましょう
+
+### 許される省略形
+
+省略名が一般名詞として通用するものはOKです
+
+* ID -> Identifier
+* NET -> Network
+
+### 文字数節約のTips
+省略形を使わないとどうしても名前が長くなります。
+ちょっとした工夫で文字数を節約し、読みやすくしましょう。
+
+* リストを複数形で表現
+  * ChildList -> Childlen
+  * KindList -> Kinds
+* Get/SetはつかわずPropertyで
+  * GetBody, SetBody  -> Body {get; set;}
+
+
 
 ## ネーミング原則
 
@@ -41,7 +68,21 @@ C++コーディングライドライン, リーダブルコード など
 
 
 
-
+種類	.NET標準	例
+クラス・構造体	Pascal形式	class Sample { ...
+抽象クラス	Pascal形式	abstract class Sample { ...
+インターフェース	I + Pascal形式	interface ISample { ...
+列挙型	E + Pascal形式	enum EColor { ...
+列挙型のメンバー	Pascal形式	enum EColor { Red, Blue...
+定数	Pascal形式 または k_ + Pascal形式	const string k_Message
+静的変数	Pascal形式 または s_ + Pascal形式	static int s_Count
+メンバー変数	Pascal形式 または m_ + Pascal形式	int m_Count
+関数	Pascal形式	void Foo()
+プロパティ	Pascal形式	int Count { get; }
+デリゲート	非推奨（UniRx推奨）	delegate void Foo(int, int)
+イベント	非推奨（UniRx推奨）	event Action Clicked
+引数	calem形式	Foo(int count)
+名前空間	Pascal形式	namespace UnityEngine { ...
 
 
 

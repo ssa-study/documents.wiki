@@ -1,6 +1,6 @@
-C#は、CやC++と違い、Microsoftから公式なコーディングガイドラインがアナウンスされています。
 
-## コーディングガイドラインを制定する理由
+# コーディングガイドラインを制定する理由
+
 * 表現方法を統一することで、コードを見やすくする
   * 最短時間で理解できるコードを書くべき -> リーダブルコードより
 * 不要な差分を出さないようにする
@@ -9,8 +9,9 @@ C#は、CやC++と違い、Microsoftから公式なコーディングガイド�
 
 以上です。特に、他人の書いたコードを理解したりデバッグするときに、プログラマが独自のルールでコードを書くと、読み辛くなり作業効率が劣化します。
 
-## ルールの基本ポリシー
-* できるだけ標準形式を踏襲する
+---
+# ルールの基本ポリシー
+* できるだけ標準形式を踏襲する -> C#は、CやC++と違い、Microsoftから公式なコーディングガイドラインがアナウンスされています
 * ハンガリアン記法は使わない  -> .NETのガイドラインにも明記してります
 * 省略形は極力使わない
 
@@ -57,8 +58,8 @@ C++コーディングライドライン, リーダブルコード など
   * GetBody, SetBody  -> Body {get; set;}
 
 
-
-## ネーミング原則
+---
+# ネーミング原則
 
 * 理解しやすい
 * 名が体を表している
@@ -68,21 +69,23 @@ C++コーディングライドライン, リーダブルコード など
 
 
 
-種類	.NET標準	例
-クラス・構造体	Pascal形式	class Sample { ...
-抽象クラス	Pascal形式	abstract class Sample { ...
-インターフェース	I + Pascal形式	interface ISample { ...
-列挙型	E + Pascal形式	enum EColor { ...
-列挙型のメンバー	Pascal形式	enum EColor { Red, Blue...
-定数	Pascal形式 または k_ + Pascal形式	const string k_Message
-静的変数	Pascal形式 または s_ + Pascal形式	static int s_Count
-メンバー変数	Pascal形式 または m_ + Pascal形式	int m_Count
-関数	Pascal形式	void Foo()
-プロパティ	Pascal形式	int Count { get; }
-デリゲート	非推奨（UniRx推奨）	delegate void Foo(int, int)
-イベント	非推奨（UniRx推奨）	event Action Clicked
-引数	calem形式	Foo(int count)
-名前空間	Pascal形式	namespace UnityEngine { ...
+|種類|ガイドライン|例|
+----|----|----
+|クラス・構造体|Pascal形式|class Sample { ...|
+|抽象クラス|Pascal形式|abstract class Sample { ...|
+|インターフェース|Pascal形式|interface SampleInterface { ...|
+|列挙型|Pascal形式|enum ColorTypes { ...|
+|列挙型のメンバー|Pascal形式|enum ColorTypes { Red, Blue...|
+|定数|Pascal形式|const string ConstantMessage|
+|静的変数|Pascal形式|static int GlobalCount|
+|公開メンバー変数|Pascal形式|public int Count|
+|非公開メンバー変数|camel形式|private int count|
+|公開関数|Pascal形式|public void Foo()|
+|非公開関数|camel形式|private void foo()|
+|プロパティ|Pascal形式|int Count { get; }|
+|引数|camel形式|Foo(int count)|
+|名前空間|Pascal形式|namespace UnityEngine { ...|
+
 
 
 

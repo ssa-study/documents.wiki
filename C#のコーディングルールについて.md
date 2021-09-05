@@ -38,7 +38,7 @@ C++コーディングライドライン, リーダブルコード など
 |IClassName|インターフェイスクラス名|Javaなど慣習的にインターフェイスのIを付けるが、ClassNameInterfaceと省略せず表記すべき|
 |EEnumName|enum名|enum名は変数名として使えないのでEを付ける事があるようですが、EnumNameTypesのように列挙型だとわかる名前にすべき|
 |kConstant|定数名|ConstantなのになぜかK? 定数とわかる名前を付けるべき|
-
+|LIKE_THIS|プリプロセッサ|#if等で使用するプリプロセッサの定義は、すべて大文字で_で区切る。他のと差別化と慣習的な理由|
 
 ### よく見かける省略形
 * msg, mes  -> message
@@ -92,6 +92,7 @@ C++コーディングライドライン, リーダブルコード など
 |プロパティ|Pascal形式|int Count { get; }|
 |引数|camel形式|Foo(int count)|
 |名前空間|Pascal形式|namespace UnityEngine { ...|
+
 
 ## メンバ変数にはthisを付ける
 

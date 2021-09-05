@@ -17,6 +17,40 @@
 * 改行コードはLFを推奨
 
 ---
+# コードフォーマット
+
+C#標準に準拠します。VisualStudio標準の整形機能でOKですが、Switch文のcase内の{}のインデントのみ、無しで運用します。(あまりに右に寄ってしまうため)
+
+```
+namespace FooBar
+{
+    public class SomeClass : SomeClassBase
+    {
+        public int Apples = 0;
+        private int totalCount = 0;
+        public void BuyApple(int amount)
+        {
+            switch(amount)
+            {
+                case 0:
+                {
+                     Debug.Log("Error");
+                }
+                break;
+                case int a when a > 10:
+                    Debug.Log("too much apples");
+                    break;
+                default:
+                    this.Apples += amount;
+                    break; 
+            }
+        }
+    } // class
+} // namespace
+```
+
+
+---
 # ルールの基本ポリシー
 * できるだけ標準形式を踏襲する -> C#は、CやC++と違い、Microsoftから公式なコーディングガイドラインがアナウンスされています
 * ハンガリアン記法は使わない  -> .NETのガイドラインにも明記してります

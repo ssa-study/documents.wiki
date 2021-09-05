@@ -75,7 +75,8 @@ C++コーディングライドライン, リーダブルコード など
 
 |記法|使われるところ|コメント|
 ----|----|----
-|m_<変数名>|メンバ変数|Unity標準らしいけど、"m"ってMicrosoftの"m" と思う人がいるなど意味不明です。|
+|m_LikeThis|メンバ変数|Unity標準らしいけど、"m"ってMicrosoftの"m" と思う人がいるなど意味不明です|
+|_lineThis|private変数|なぜかMicrosoft推奨にされてしまったが、ハンガリアンを禁止する.NETの規定と矛盾するため、弊社では採用しない|
 |IClassName|インターフェイスクラス名|Javaなど慣習的にインターフェイスのIを付けるが、ClassNameInterfaceと省略せず表記すべき|
 |EEnumName|enum名|enum名は変数名として使えないのでEを付ける事があるようですが、EnumNameTypesのように列挙型だとわかる名前にすべき|
 |kConstant|定数名|ConstantなのになぜかK? 定数とわかる名前を付けるべき|

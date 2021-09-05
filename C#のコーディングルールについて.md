@@ -75,23 +75,24 @@ C++コーディングライドライン, リーダブルコード など
 したがって、正しいネーミングを行えば、名前のバッティング問題は回避できます。
 
 
-|種類|書式|例|
-----|----|----
-|クラス・構造体|Pascal形式|class Sample { ...|
-|抽象クラス|Pascal形式|abstract class Sample { ...|
-|インターフェース|Pascal形式|interface SampleInterface { ...|
-|列挙型|Pascal形式|enum ColorTypes { ...|
-|列挙型のメンバー|Pascal形式|enum ColorTypes { Red, Blue...|
-|定数|Pascal形式|const string ConstantMessage|
-|静的変数|Pascal形式|static int GlobalCount|
-|公開メンバー変数|Pascal形式|public int Count; ... { this.Count = 0; ...|
-|非公開メンバー変数|camel形式|private int count; ... { this.count = 0; ...|
-|公開関数|Pascal形式|public void Foo()|
-|非公開関数|camel形式|private void foo()|
-|プロパティ|Pascal形式|int Count { get; }|
-|引数|camel形式|Foo(int count)|
-|名前空間|Pascal形式|namespace UnityEngine { ...|
-|プリプロセッサ|大文字|LIKE_THIS|
+|種類|書式|例|コメント|
+----|----|----|----
+|クラス・構造体|Pascal形式|class Sample { ...||
+|抽象クラス|Pascal形式|abstract class SampleBase { ...|名前にBase,Abstract等を含めるとよい|
+|インターフェース|Pascal形式|interface SampleInterface { ...|IHogeといったIのプリフェックスは付けない。末尾にInterfaceを付ける|
+|列挙型|Pascal形式|enum ColorTypes { ...|Typesなど列挙型を示す単語を名前に含ませる|
+|列挙型のメンバー|Pascal形式|enum ColorTypes { Red, Blue...|型名を接頭語に付けない|
+|定数|Pascal形式|const string ConstantMessage||
+|静的変数|Pascal形式|static int GlobalCount||
+|公開メンバー変数|Pascal形式|public int Count; ... { this.Count = 0; ...||
+|非公開メンバー変数|camel形式|private int count; ... { this.count = 0; ...|他の言語の慣習からcamel形式にする|
+|公開関数|Pascal形式|public void Foo()|.NETの制約で、公開関数は大文字小文字を区別しないでも衝突しないようにする|
+|非公開関数|camel形式|private void foo()|他の言語の慣習からcamel形式にする|
+|プロパティ|Pascal形式|int Count { get; }||
+|エイリアス|Pascal形式|int Count => this.count;||
+|引数|camel形式|Foo(int likeThis)||
+|名前空間|Pascal形式|namespace LikeThis { ...|
+|プリプロセッサ|大文字|LIKE_THIS|慣習的な理由で_区切りの大文字にする|
 
 
 ## メンバ変数にはthisを付ける

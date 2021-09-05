@@ -23,7 +23,7 @@ C#標準に準拠します。VisualStudio標準の整形機能でOKですが、S
 
 ```
 namespace FooBar
-{
+{   // {の位置は、C#標準のBSD/オールマンスタイル
     public class SomeClass : SomeClassBase
     {
         public int Apples = 0;
@@ -32,17 +32,24 @@ namespace FooBar
         {
             switch(amount)
             {
-                case 0:
-                {
-                     Debug.Log("Error");
+                case 0: // caseはインデントする
+                {   // case内の{}はインデントしない
+                    Debug.Log("Error");
+                    break; // case内の{}を使う場合はbreakは{}の中に書く
                 }
-                break;
                 case int a when a > 10:
                     Debug.Log("too much apples");
                     break;
                 default:
                     this.Apples += amount;
                     break; 
+            }
+　　　　　　 if (amount == 0)
+            {   // {}の中身が1行でも{}を省略しない
+                throw new InvalidArgmentException("amount must be not zero.");
+            }
+            else
+            {
             }
         }
     } // class
